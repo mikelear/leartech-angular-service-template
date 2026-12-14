@@ -13,6 +13,18 @@ spec:
     metadata:
       labels:
         {{- include "leartech-angular-service-template.selectorLabels" . | nindent 8 }}
+      annotations:
+        # THE RUNTIME CONFIG IS MOUNTED WITH `subPath`, WHICH KUBELET NEVER REFRESHES,
+        # so a change to it reaches the pod only when the pod is REPLACED. This
+        # checksum is what makes Helm replace it. Without it the ConfigMap is right,
+        # the pod is Ready, and the browser is the only place the staleness shows.
+        #
+        # Measured on customer17, 2026-12-14: api.conf.json still named the BUILD
+        # cluster's Hydra after the synced ConfigMap named customer17's, and the
+        # console reported CORS errors on /.well-known/openid-configuration because it
+        # was calling an authority that does not answer for its origin. A rollout
+        # restart fixed it; nothing in the chart would have.
+        checksum/config: {{ include (print $.Template.BasePath "/config-configmap.yaml") . | sha256sum }}
     spec:
       containers:
         - name: {{ .Chart.Name }}
