@@ -11,18 +11,8 @@ spec:
       taskSpec:
         metadata: {}
         stepTemplate:
-          image: uses:mikelear/leartech-pipeline-catalog/tasks/angular/release.yaml@main
+          image: uses:mikelear/leartech-pipeline-catalog/tasks/gitops-release/release.yaml@main
           name: ""
-          env:
-          # Same pattern as the pullrequest pipeline: inject GIT_TOKEN
-          # at the stepTemplate level so the catalog's release task can
-          # `npm ci` private @mikelear/* packages from npm.pkg.github.com.
-          - name: GIT_TOKEN
-            valueFrom:
-              secretKeyRef:
-                name: tekton-git
-                key: password
-                optional: true
           resources: {}
           workingDir: /workspace/source
         steps:
@@ -35,5 +25,5 @@ spec:
       value: build
       effect: NoSchedule
   serviceAccountName: tekton-bot
-  timeout: 12h0m0s
+  timeout: 1h0m0s
 status: {}
