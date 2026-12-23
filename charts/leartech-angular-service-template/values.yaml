@@ -55,7 +55,7 @@ jxRequirements:
     apiVersion: "networking.k8s.io/v1"
     domain: ""
     externalDNS: false
-    namespaceSubDomain: -jx.
+    namespaceSubDomain: "."
     serviceType: ""
     tls:
       email: ""
