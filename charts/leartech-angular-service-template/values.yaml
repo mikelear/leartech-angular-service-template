@@ -116,17 +116,11 @@ config:
     clientId: frontend-services
     authority: ""
     scope: "openid profile email leartechapi offline"
-    audiences:
-      - leartech-rust-service-template
-      - leartech-go-service-template
-      - leartech-dotnet-service-template
+    audiences: []
   # Peer service base URLs — fleet-status reads these instead of
   # composing them in source. Cloned services replace this with the
   # actual peers their UI consumes.
-  peers:
-    leartech-rust-service-template: ""
-    leartech-go-service-template: ""
-    leartech-dotnet-service-template: ""
+  peers: {}
   featureFlags: {}
 
 # Render an Envoy Gateway HTTPRoute (not the legacy nginx Ingress) by default.
