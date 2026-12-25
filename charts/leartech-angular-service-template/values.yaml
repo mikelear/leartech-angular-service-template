@@ -97,6 +97,16 @@ jx:
 seo:
   canonicalHost: ""
 
+# The release pipeline passes these two for EVERY chart (`--set auth.issuer=…`,
+# `--set auth.audience=…`): the issuer is the cluster's systems Hydra
+# (SYSTEMS_AUTH_SERVER_URL) and the audience is this service's RFC 8707 name.
+# The api.conf.json template derives config.auth.authority / audiences from them
+# when the values above leave those empty — so a SPA deployed by a release signs
+# in against the same Hydra its API verifies, with no per-service edit.
+auth:
+  issuer: ""
+  audience: ""
+
 # Runtime config served at /api.conf.json — populated per-environment in
 # preview helmfile / staging / prod values files. See
 # hub/shared-rules/conventions.md § Frontend runtime config.
@@ -106,14 +116,18 @@ config:
   # talk to a single backend point this at it. Fleet-status reads its
   # peer URLs from `peers` below — keyed by service name → base URL.
   api: ""
-  # OIDC auth wiring. `clientId` matches the registered OAuth2 client in
-  # leartech-auth-service (frontend-services). `authority` points at the
-  # cluster's Hydra. `audiences[]` is forwarded as `audience=` on
-  # /oauth2/authorize per RFC 8707 — Hydra populates the issued token's
-  # `aud` claim so each backend's AuthLayer validates its own service
-  # name. See @mikelear/leartech-common provideLeartechAuth.
+  # OIDC auth wiring, all three DERIVED by the configmap template from the one
+  # issuer/audience fact a release passes (top-level `auth:` below), so a
+  # cloned service does not hand-write the cluster's Hydra host or its client:
+  #   authority  -> auth.issuer   (the cluster's systems Hydra)
+  #   audiences  -> [auth.audience] (the RFC 8707 audience of the API it calls)
+  #   clientId   -> <chart name>-spa  (this service's own public PKCE client)
+  # A value set here WINS over the derivation — use it for a SPA that must sign
+  # in as a different client or ask for several audiences. `audiences[]` is
+  # forwarded as `audience=` on /oauth2/authorize per RFC 8707. See
+  # @mikelear/leartech-common provideLeartechAuth.
   auth:
-    clientId: frontend-services
+    clientId: ""
     authority: ""
     scope: "openid profile email leartechapi offline"
     audiences: []
