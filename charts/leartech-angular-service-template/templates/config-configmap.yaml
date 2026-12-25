@@ -6,4 +6,19 @@ metadata:
     {{- include "leartech-angular-service-template.labels" . | nindent 4 }}
 data:
   api.conf.json: |
-    {{- toJson .Values.config | nindent 4 }}
+    {{- $cfg := deepCopy (.Values.config | default dict) -}}
+    {{- $auth := index $cfg "auth" | default dict -}}
+    {{- $issuerValues := .Values.auth | default dict -}}
+    {{- if empty (index $auth "authority") -}}
+      {{- $_ := set $auth "authority" (index $issuerValues "issuer" | default "") -}}
+    {{- end -}}
+    {{- if empty (index $auth "clientId") -}}
+      {{- $_ := set $auth "clientId" (printf "%s-spa" .Chart.Name) -}}
+    {{- end -}}
+    {{- if empty (index $auth "audiences") -}}
+      {{- with index $issuerValues "audience" -}}
+        {{- $_ := set $auth "audiences" (list .) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $_ := set $cfg "auth" $auth -}}
+    {{- toJson $cfg | nindent 4 }}
