@@ -1,13 +1,28 @@
-# leartech-angular-service-template — Claude Context
+# leartech-angular-service-template — the agent guide
 
-Golden Angular 20 SPA service template. Clone-and-rename starter for new
-Leartech Angular UI services, fully wired into a Jenkins X / Lighthouse
-multi-cluster CI/CD chain.
+Golden Angular 20 SPA service template: a SCAFFOLD for a new Leartech Angular UI service, fully
+wired into a Jenkins X / Lighthouse multi-cluster CI/CD chain. Any coding agent (or a person) can
+use this file; there is nothing here that depends on a particular model or tool.
 
-## Bootstrap a new service with Claude
+## WHAT THIS TEMPLATE IS — AND WHAT IT IS NOT
 
-Open Claude Code (or any capable coding agent) in a fresh clone of this
-repo and feed it this prompt:
+**A scaffold.** The app shell (`src/app/app.component.ts`) is the brand, one Sign in / Sign out
+control and `<router-outlet/>` — nothing else. There is no navigation, no demo screen, no token
+dump. `src/app/landing/` is a PLACEHOLDER page, there so the prerender has something
+content-bearing to emit.
+
+**Not a product.** The screens a service ships come from its **design artefact** — the sealed
+bundle a Plan cites (`mcp__design__read_artifact_file`), whose `option-*.html` is a whole page,
+shell included. That artefact REPLACES the placeholder landing and, where the design defines its
+own chrome (a nav, a header, a status line), the scaffold's header too.
+
+The one mistake to avoid: adding a feature page *next to* the template's own screen instead of
+*replacing* it, or keeping placeholder chrome the design does not show. A design-driven service's
+delivered page must equal the artefact; the scaffold has no product of its own to keep.
+
+## Bootstrap a new service (the prompt to hand an agent)
+
+Open the coding agent of your choice in a fresh clone of this repo and give it this prompt:
 
 > Rename this template from `leartech-angular-service-template` to
 > `leartech-<my-service>`. Touch `package.json`, `angular.json`,
@@ -17,11 +32,15 @@ repo and feed it this prompt:
 > `matchPackageNames` if the nginx base image needs tracking. Leave
 > the `.lighthouse/jenkins-x/*` files' `uses:` references pointing at
 > `mikelear/leartech-pipeline-catalog` unchanged — those are shared.
+> Then REPLACE `src/app/landing/` (the placeholder) with the app's own first screen — built from
+> the design artefact if one exists, and it is that page's shell, not the scaffold's, if the
+> design shows one. Keep `src/app/auth-callback/`, the `provideLeartechAuth()` wiring and the
+> `<router-outlet/>` shell: those are the platform contract, not placeholder chrome. Delete any
+> spec that asserted something you removed.
 
-Claude should be able to complete the rename in one pass by grepping
-for `leartech-angular-service-template` and substituting. The only
-file that needs manual attention is `src/index.html` where the
-`<title>` is the user-visible page title.
+The rename is one pass of grepping `leartech-angular-service-template` and substituting. The only
+file that needs manual attention is `src/index.html` where the `<title>` is the user-visible page
+title — and the landing component's copy, which is the placeholder the design replaces.
 
 After rename, run:
 
@@ -40,8 +59,11 @@ full 10-check presubmit chain fires.
 | Path | Purpose |
 |---|---|
 | `src/main.ts` + `src/app/` | Angular 20 standalone app — AppComponent + app.config.ts + app.routes.ts |
+| `src/app/app.component.ts` | THE SCAFFOLD SHELL: brand + Sign in/Sign out + `<router-outlet/>`. No nav, no demo screen |
+| `src/app/landing/` | PLACEHOLDER first screen (prerendered) — a service replaces it with the design's |
+| `src/app/auth-callback/` | `/auth/callback` — the OIDC redirect target and its `checkAuth()` |
 | `src/index.html`, `src/styles.scss` | Host page + global styles (change `<title>` per service) |
-| `src/app/app.component.spec.ts` | Minimal unit test so `ng test` has something to run |
+| `src/app/app.component.spec.ts` | Asserts the shell stays a scaffold: no nav, no token dump, the sign-in state markers |
 | `angular.json` | CLI config — build, serve, test (Karma), lint (@angular-eslint) targets |
 | `tsconfig.{json,app.json,spec.json}` | Strict TypeScript config |
 | `karma.conf.js` | ChromeHeadlessNoSandbox so CI runs without `--privileged` |

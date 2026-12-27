@@ -34,7 +34,7 @@
 //   ARTIFACTS_DIR   — where to write the report + raw HTML per route
 //                     (default: /workspace/artifacts)
 //   PREVIEW_ROUTES  — comma-separated list of Prerender routes to check
-//                     (default: "/,/fleet-status")
+//                     (default: "/")
 //   AI_CLIENT_STUB  — set to "1" to include the advisory "AI-client
 //                     perspective" section in the comment (a
 //                     placeholder for a future model-judged verdict)
@@ -320,7 +320,7 @@ async function main() {
   const repoOwner = process.env.REPO_OWNER;
   const repoName = process.env.REPO_NAME;
   const artifactsDir = process.env.ARTIFACTS_DIR || '/workspace/artifacts';
-  const routes = (process.env.PREVIEW_ROUTES || '/,/fleet-status').split(',').map((r) => r.trim()).filter(Boolean);
+  const routes = (process.env.PREVIEW_ROUTES || '/').split(',').map((r) => r.trim()).filter(Boolean);
   const aiClientStub = process.env.AI_CLIENT_STUB === '1';
 
   console.log(`[seo-preview] baseUrl=${previewUrl} routes=${routes.join(',')}`);

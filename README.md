@@ -4,7 +4,7 @@ Golden Angular SPA service template. Clone-and-rename for new Leartech Angular s
 
 > **Staging prerequisites** (one-time per cluster, when forking this template into a new Angular service):
 >
-> 1. Add `helmfiles/jx-staging/configs/<your-service>.yaml` to each gitops repo populating `config.auth.authority` + `config.peers.*` per cluster — auto-promote bumps versions but never adds per-env config wiring.
+> 1. Add `helmfiles/jx-staging/configs/<your-service>.yaml` to each gitops repo populating `config.api` + `config.auth.authority` (the `config.auth.audiences`/`clientId` follow the release's `auth.issuer`/`auth.audience`, see the chart values) — auto-promote bumps versions but never adds per-env config wiring.
 > 2. Run `leartech-auth-service/scripts/setup-auth.sh --env staging` once with your service's staging `/auth/callback` added to `EXTRA_REDIRECT_URIS` — Hydra needs the redirect_uri registered on `frontend-services` for the OIDC flow.
 
 ## Clone-and-rename
@@ -18,8 +18,14 @@ grep -rl leartech-angular-service-template . --exclude-dir={node_modules,dist,.g
 # Seed bootstrap tag so jx-release-version has a base
 git tag -fa v0.0.1 -m "bootstrap"
 git push origin main v0.0.1
-# Register in source-config.yaml on both clusters (see hub/CLAUDE.md)
+# Register in source-config.yaml on both clusters (see hub/AGENTS.md)
 ```
+
+Then **replace the placeholder** `src/app/landing/` with the app's own first screen. The shell
+(`src/app/app.component.ts`) is a scaffold — the brand, one Sign in / Sign out control, the router
+outlet — and carries no navigation or demo screen to remove. If the service has a **design
+artefact**, that is the screen: its whole page, including its shell if the design has one. See
+`AGENTS.md` → *What this template is and is not*.
 
 ## Local development
 

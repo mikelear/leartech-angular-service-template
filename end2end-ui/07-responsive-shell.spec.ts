@@ -10,9 +10,8 @@ import { test, expect } from 'playwright/test';
  *
  * This asserts the signed-OUT landing across breakpoints, which is what a
  * PR preview can reach — preview namespaces deploy only this chart, no
- * Hydra. The signed-IN rail-vs-bottom-bar swap is asserted structurally in
- * src/app/app.component.spec.ts (unit), where the layout service can be
- * driven directly, and end-to-end by 08-responsive-nav in staging.
+ * Hydra. A service whose design adds navigation of its own (a rail / tab
+ * bar) asserts THAT in its own specs: this scaffold ships none.
  *
  * The defect this exists to catch: leartech-auth-admin-ui does
  * `.side { display: none }` below 820px with NO replacement, leaving the
@@ -48,7 +47,7 @@ test.describe('responsive shell', () => {
     });
   }
 
-  test('sign-in button meets the 48px minimum touch target on a phone', async ({ page }) => {
+  test('sign-in control meets the 48px minimum touch target on a phone', async ({ page }) => {
     // Apple HIG says 44pt, Material says 48dp — take the larger. A control
     // that reads fine on a desktop is often 32px tall and unusable on glass.
     await page.setViewportSize({ width: 390, height: 844 });

@@ -16,7 +16,7 @@ spec:
           resources: {}
           workingDir: /workspace/source
           # The template now ships real specs for every component/service
-          # (app, landing, fleet-status, auth-callback, seo). 60% is the floor a
+          # (app shell, landing, auth-callback, seo). 60% is the floor a
           # clone starts above, so a consumer's first PR cannot regress below it.
           env:
           - name: COVERAGE_THRESHOLD

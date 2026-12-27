@@ -8,8 +8,11 @@ import { Routes } from '@angular/router';
  * tags. See `./core/seo/app-title-strategy.ts` for the strategy that
  * consumes these fields.
  *
- * Placeholder titles + descriptions here — consuming services rename
- * them when they clone the template.
+ * TWO ROUTES ARE HERE: the placeholder landing, and the OIDC callback. Everything else a service
+ * ships is the service's own — its screens come from its design artefact, not from this file.
+ *
+ * The placeholder titles + descriptions are examples of the shape; a service replaces them (and the
+ * landing component) with its own first screen.
  */
 export const routes: Routes = [
   {
@@ -34,19 +37,6 @@ export const routes: Routes = [
       // Never indexed — the OIDC callback is behind the auth flow.
       title: 'Signing in… | Leartech',
       description: 'Completing the OIDC sign-in flow.',
-    },
-  },
-  {
-    path: 'fleet-status',
-    loadComponent: () =>
-      import('./fleet-status/fleet-status.component').then(
-        (m) => m.FleetStatusComponent,
-      ),
-    data: {
-      title: 'Fleet status | Leartech',
-      description:
-        'Live cross-service call verification: each peer template ' +
-        'service is queried via HttpClient and the result summarised.',
     },
   },
 ];
