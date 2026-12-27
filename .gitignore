@@ -13,3 +13,6 @@ npm-debug.log*
 .env
 .env.local
 pr-logs/
+
+# Angular CLI build cache
+.angular/

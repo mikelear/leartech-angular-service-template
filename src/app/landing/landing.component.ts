@@ -26,8 +26,10 @@ import { Component } from '@angular/core';
       </p>
       <p>
         Clone this repo, rename <code>leartech-angular-service-template</code>
-        everywhere, and start building. See <code>CLAUDE.md</code> for the
-        per-service wiring checklist.
+        everywhere, and start building. See <code>AGENTS.md</code> for the
+        per-service wiring checklist. This landing is a PLACEHOLDER: the first
+        screen a service ships replaces it, and comes from the service's design
+        artefact — not from this template.
       </p>
     </section>
   `,

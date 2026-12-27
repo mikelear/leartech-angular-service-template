@@ -98,25 +98,6 @@ test.describe('landing + prerender', () => {
     }
   });
 
-  test('raw HTML fetch of `/fleet-status` returns ITS OWN prerendered content', async ({ baseURL }) => {
-    // Deep-link raw fetch — if nginx's default SPA-fallback is
-    // serving the root index.html for every route, this spec fails
-    // because the served <title> is the landing one, not fleet's.
-    const ctx = await request.newContext({ baseURL });
-    try {
-      const res = await ctx.get('/fleet-status');
-      expect(res.status(), 'raw GET /fleet-status must return 2xx').toBeLessThan(400);
-      const body = await res.text();
-
-      // Fleet-specific title from route data (`app.routes.ts`).
-      expect(body, '/fleet-status must serve its own prerendered title').toMatch(
-        /<title[^>]*>Fleet status\s*\|\s*Leartech<\/title>/i,
-      );
-    } finally {
-      await ctx.dispose();
-    }
-  });
-
   test('robots.txt is served at the site root and lists a Sitemap directive', async ({ baseURL }) => {
     const ctx = await request.newContext({ baseURL });
     try {

@@ -32,12 +32,10 @@ import { RenderMode, ServerRoute } from '@angular/ssr';
  * Consuming services extend/replace this array to match their own
  * routes. Sensible defaults for the template:
  *
- *   /               → Prerender  (landing / marketing shell)
- *   /fleet-status   → Prerender  (public status page — content is
- *                                 wired at runtime but the shell +
- *                                 SEO tags render server-side; the
- *                                 dynamic peer calls hydrate in the
- *                                 browser exactly as before)
+ *   /               → Prerender  (the placeholder landing — replace it with the
+ *                                 design artefact's first screen; a public
+ *                                 screen prerenders, an app screen behind
+ *                                 sign-in uses RenderMode.Client)
  *   /auth/callback  → Client     (OIDC redirect target; behind the
  *                                 auth flow, no useful HTML to bake)
  */
@@ -66,8 +64,9 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Client,
   },
   {
-    // Everything else — including '' (landing) and 'fleet-status' —
-    // prerenders to a real HTML file. Marketing / SEO win.
+    // Everything else — including '' (the landing) — prerenders to a real
+    // HTML file. Marketing / SEO win; an app page behind sign-in should be
+    // listed above with RenderMode.Client.
     path: '**',
     renderMode: RenderMode.Prerender,
   },

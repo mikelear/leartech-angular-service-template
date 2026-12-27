@@ -112,9 +112,10 @@ auth:
 # hub/shared-rules/conventions.md § Frontend runtime config.
 # Consumers replace / extend keys here with their service's runtime knobs.
 config:
-  # api: unused on the template (no own backend); cloned services that
-  # talk to a single backend point this at it. Fleet-status reads its
-  # peer URLs from `peers` below — keyed by service name → base URL.
+  # api: the base URL of the one backend this SPA calls (the API's audience is what
+  # the token must carry — `auth.audiences` below). Empty on the template: it has no
+  # backend. A release sets `auth.issuer`/`auth.audience` (see `auth:` above), which the
+  # configmap template turns into `auth.authority`/`auth.audiences`.
   api: ""
   # OIDC auth wiring, all three DERIVED by the configmap template from the one
   # issuer/audience fact a release passes (top-level `auth:` below), so a
@@ -131,10 +132,6 @@ config:
     authority: ""
     scope: "openid profile email leartechapi offline"
     audiences: []
-  # Peer service base URLs — fleet-status reads these instead of
-  # composing them in source. Cloned services replace this with the
-  # actual peers their UI consumes.
-  peers: {}
   featureFlags: {}
 
 # Render an Envoy Gateway HTTPRoute (not the legacy nginx Ingress) by default.

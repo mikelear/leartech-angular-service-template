@@ -30,11 +30,10 @@ spec:
                 name: tekton-git
                 key: password
                 optional: true
-          # Routes to fetch as raw HTML (no JavaScript). Consumers
-          # extend this list with any additional public / marketing
-          # routes their SPA adds.
+          # Routes to fetch as raw HTML (no JavaScript). Consumers extend
+          # this list with every public / marketing route their SPA adds.
           - name: PREVIEW_ROUTES
-            value: "/,/fleet-status"
+            value: "/"
           resources: {}
           workingDir: /workspace/source
         steps:

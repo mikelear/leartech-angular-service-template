@@ -7,8 +7,8 @@ import { test, expect } from 'playwright/test';
  * angular *service template* SPA: click Sign in, get redirected to
  * leartech-auth-ui's /login (the Hydra login_challenge UI), fill the
  * test user's credentials, follow the OIDC redirect chain back to
- * /auth/callback, and assert the authenticated-page card appears with
- * the user's identity decoded from the access_token.
+ * /auth/callback, and assert the shell is in its signed-in state (the
+ * `authenticated-page` marker + the Sign out control).
  *
  * **Skips in PR preview**: PR-preview namespaces deploy only this
  * template's own chart — no Hydra, no auth-service, no auth-ui.
@@ -71,16 +71,15 @@ test.describe('login flow', () => {
       await page.waitForTimeout(2_000);
     }
 
-    // Structural assertions on the authenticated state rendered by
-    // AppComponent. Locator-based (not string-includes) so partial
-    // matches like 'Not authenticated' don't false-pass.
+    // Structural assertions on the SIGNED-IN STATE. The shell is a scaffold (brand +
+    // Sign in/Sign out + the outlet) — these are the two markers it carries, and they are
+    // all a spec needs to prove the OIDC round-trip completed:
+    //   [data-testid="authenticated-page"]  on the shell while a session is active
+    //   [data-testid="sign-out-button"]     the control that ends it
     const authenticatedPage = page.locator('[data-testid="authenticated-page"]');
-    await expect(authenticatedPage, 'authenticated-page card not visible after login').toBeVisible({ timeout: 10_000 });
-    await expect(page.getByRole('heading', { name: 'Authenticated' })).toBeVisible();
+    await expect(authenticatedPage, 'signed-in shell marker not visible after login').toBeVisible({ timeout: 10_000 });
+    await expect(page.getByTestId('sign-out-button')).toBeVisible();
+    await expect(page.getByTestId('sign-in-button')).toHaveCount(0);
     await expect(page.locator('input[type="password"]')).toHaveCount(0);
-
-    // The token-payload <pre> must render — proves we decoded the
-    // access_token and the audience-bound claims are visible.
-    await expect(page.getByTestId('token-payload')).toBeVisible();
   });
 });

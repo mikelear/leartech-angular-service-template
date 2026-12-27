@@ -8,12 +8,14 @@ import { expect, type Page } from 'playwright/test';
  * absorbs). Every leartech front end should carry the same one — a spec
  * that hand-rolls its own login is how the retry/readiness handling drifts.
  *
- * These target the `<lt-shell>` contract from @mikelear/leartech-ui, so
- * they work unchanged in any app built to hub/shared-rules/frontend-standard.md:
+ * These are the marker contract any leartech SPA keeps — the template's own scaffold shell in this
+ * repo carries all but `landing-page` (which belongs to its placeholder landing):
  *
- *   [data-testid="sign-in-button"]      the landing's sign-in CTA
- *   [data-testid="authenticated-page"]  the signed-in shell
- *   [data-testid="landing-page"]        the signed-out landing
+ *   [data-testid="sign-in-button"]      the shell's sign-in control
+ *   [data-testid="sign-out-button"]     the shell's sign-out control
+ *   [data-testid="authenticated-page"]  the shell WHILE a session is active
+ *   [data-testid="landing-page"]        the placeholder landing (removed once a
+ *                                       service ships its own first screen)
  *
  * The login FORM locators are auth-ui's, not ours — we never implement
  * /login (see hub/shared-rules/ui-auth-setup-guide.md).
@@ -115,15 +117,6 @@ export function hasDeployedTarget(): boolean {
  */
 export function hasAuthStack(): boolean {
   return hasDeployedTarget();
-}
-
-/**
- * True only on staging — where the peer services (rust/go/dotnet templates)
- * are actually deployed. Previews bring up this app + the auth stack, not the
- * fleet, so fleet-status specs still gate on this.
- */
-export function hasPeerServices(): boolean {
-  return Boolean(process.env['STAGING_URL']);
 }
 
 /**
